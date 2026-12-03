@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tic-Tac-Toe Neon Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="background-glow"></div>
+
+  <main class="game-container">
+    <header class="game-header">
+      <h1>Tic-Tac-Toe</h1>
+      <p class="subtitle">Klik nama di kartu skor untuk mengganti nama</p>
+    </header>
+
+    <!-- Pemilih Mode Permainan -->
+    <div class="mode-selector" role="group" aria-label="Pilih mode permainan">
+      <button id="mode-ai" class="mode-btn active" data-mode="ai">vs Bot</button>
+      <button id="mode-pvp" class="mode-btn" data-mode="pvp">2 Pemain</button>
+    </div>
+
+    <!-- Papan Skor dengan Nama yang Bisa Diedit -->
+    <section class="scoreboard" aria-label="Papan skor">
+      <div class="score-card player-x">
+        <div class="name-edit-wrapper">
+          <input
+            type="text"
+            id="name-x"
+            class="player-name-input"
+            value="Kamu"
+            maxlength="12"
+            aria-label="Nama Pemain X"
+            title="Klik untuk edit nama"
+          />
+          <span class="symbol-tag">(X)</span>
+        </div>
+        <span class="score-value" id="score-x">0</span>
+      </div>
+
+      <div class="score-card draw">
+        <span class="score-label">Seri</span>
+        <span class="score-value" id="score-draw">0</span>
+      </div>
+
+      <div class="score-card player-o">
+        <div class="name-edit-wrapper">
+          <input
+            type="text"
+            id="name-o"
+            class="player-name-input"
+            value="Bot"
+            maxlength="12"
+            aria-label="Nama Pemain O"
+            title="Klik untuk edit nama"
+            disabled
+          />
+          <span class="symbol-tag">(O)</span>
+        </div>
+        <span class="score-value" id="score-o">0</span>
+      </div>
+    </section>
+
+    <!-- Indikator Giliran / Status -->
+    <div class="status-banner" id="status-banner" aria-live="polite">
+      Giliran <span class="highlight-x">Kamu (X)</span>
+    </div>
+
+    <!-- Papan Permainan 3x3 -->
+    <section class="board" id="board" aria-label="Papan Tic-Tac-Toe">
+      <button class="cell" data-index="0" aria-label="Kotak 1"></button>
+      <button class="cell" data-index="1" aria-label="Kotak 2"></button>
+      <button class="cell" data-index="2" aria-label="Kotak 3"></button>
+      <button class="cell" data-index="3" aria-label="Kotak 4"></button>
+      <button class="cell" data-index="4" aria-label="Kotak 5"></button>
+      <button class="cell" data-index="5" aria-label="Kotak 6"></button>
+      <button class="cell" data-index="6" aria-label="Kotak 7"></button>
+      <button class="cell" data-index="7" aria-label="Kotak 8"></button>
+      <button class="cell" data-index="8" aria-label="Kotak 9"></button>
+    </section>
+
+    <!-- Tombol Kontrol -->
+    <footer class="controls">
+      <button id="restart-btn" class="btn btn-primary">Ronde Baru</button>
+      <button id="reset-score-btn" class="btn btn-secondary">Reset Skor</button>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

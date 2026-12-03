@@ -1,0 +1,322 @@
+:root {
+  --bg-dark: #0b0f19;
+  --card-bg: rgba(22, 30, 49, 0.72);
+  --card-border: rgba(255, 255, 255, 0.08);
+  --cell-bg: rgba(15, 23, 42, 0.85);
+  --cell-hover: rgba(30, 41, 59, 0.95);
+  --color-x: #38bdf8;
+  --glow-x: rgba(56, 189, 248, 0.45);
+  --color-o: #fb7185;
+  --glow-o: rgba(251, 113, 133, 0.45);
+  --color-win: #34d399;
+  --glow-win: rgba(52, 211, 153, 0.35);
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  overflow-x: hidden;
+  position: relative;
+}
+
+.background-glow {
+  position: fixed;
+  width: 480px;
+  height: 480px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.16) 0%, rgba(251, 113, 133, 0.12) 45%, transparent 70%);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.game-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 420px;
+  background: var(--card-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--card-border);
+  border-radius: 28px;
+  padding: 28px 24px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.game-header {
+  text-align: center;
+}
+
+.game-header h1 {
+  font-size: 1.85rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  background: linear-gradient(135deg, var(--color-x), #a855f7, var(--color-o));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* Pemilih Mode */
+.mode-selector {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: rgba(11, 15, 25, 0.65);
+  padding: 5px;
+  border-radius: 14px;
+  border: 1px solid var(--card-border);
+}
+
+.mode-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  padding: 10px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.mode-btn.active {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-main);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* Papan Skor & Input Nama */
+.scoreboard {
+  display: grid;
+  grid-template-columns: 1.15fr 0.7fr 1.15fr;
+  gap: 10px;
+}
+
+.score-card {
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 12px 8px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+}
+
+.score-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.name-edit-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 100%;
+}
+
+.player-name-input {
+  width: 100%;
+  max-width: 78px;
+  background: transparent;
+  border: none;
+  color: var(--text-main);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-align: center;
+  padding: 2px 3px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.player-name-input:not(:disabled):hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.player-name-input:focus {
+  outline: none;
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 0 0 1px var(--color-x);
+}
+
+.player-o .player-name-input:focus {
+  box-shadow: 0 0 0 1px var(--color-o);
+}
+
+.player-name-input:disabled {
+  color: var(--text-muted);
+  cursor: default;
+}
+
+.symbol-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.score-value {
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.score-card.player-x .score-value { color: var(--color-x); }
+.score-card.player-o .score-value { color: var(--color-o); }
+
+/* Status Banner */
+.status-banner {
+  text-align: center;
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid var(--card-border);
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+}
+
+.highlight-x {
+  color: var(--color-x);
+  text-shadow: 0 0 12px var(--glow-x);
+}
+
+.highlight-o {
+  color: var(--color-o);
+  text-shadow: 0 0 12px var(--glow-o);
+}
+
+.status-banner.win {
+  border-color: var(--color-win);
+  background: rgba(52, 211, 153, 0.12);
+  color: var(--color-win);
+}
+
+/* Papan 3x3 */
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  aspect-ratio: 1 / 1;
+}
+
+.cell {
+  background: var(--cell-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 18px;
+  font-size: 2.75rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.18s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  user-select: none;
+}
+
+.cell:hover:not(.taken):not(.disabled) {
+  background: var(--cell-hover);
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+.cell:active:not(.taken):not(.disabled) {
+  transform: scale(0.96);
+}
+
+.cell.x {
+  color: var(--color-x);
+  text-shadow: 0 0 18px var(--glow-x);
+  animation: popIn 0.24s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.cell.o {
+  color: var(--color-o);
+  text-shadow: 0 0 18px var(--glow-o);
+  animation: popIn 0.24s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.cell.winner {
+  background: rgba(52, 211, 153, 0.18);
+  border-color: var(--color-win);
+  box-shadow: 0 0 22px var(--glow-win);
+  transform: scale(1.03);
+}
+
+@keyframes popIn {
+  0% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Tombol Bawah */
+.controls {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 10px;
+}
+
+.btn {
+  padding: 13px 16px;
+  border-radius: 14px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #0284c7, #2563eb);
+  color: white;
+  box-shadow: 0 8px 20px -6px rgba(37, 99, 235, 0.6);
+}
+
+.btn-primary:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text-muted);
+  border: 1px solid var(--card-border);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--text-main);
+}
