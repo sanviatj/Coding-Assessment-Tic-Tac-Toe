@@ -13,7 +13,7 @@
   <div class="background-glow"></div>
 
   <main class="game-container">
-    <!-- VIEW 1: SELECT MODE -->
+    <!-- SELECT MODE -->
     <section id="step-mode" class="view-section active">
       <header class="game-header">
         <h1>Tic-Tac-Toe</h1>
@@ -41,7 +41,7 @@
       </div>
     </section>
 
-    <!-- VIEW 2A: SETUP VS BOT (CHOOSE ROLE X / O + NAME) -->
+    <!-- SETUP (VS BOT) -->
     <section id="step-setup-ai" class="view-section">
       <div class="top-nav">
         <button type="button" class="back-btn" data-target="step-mode">← Back</button>
@@ -83,7 +83,7 @@
       <button type="button" id="start-ai-btn" class="btn btn-primary btn-full">Start Game</button>
     </section>
 
-    <!-- VIEW 2B: SETUP 2 PLAYERS -->
+    <!-- SETUP (2 PLAYERS) -->
     <section id="step-setup-pvp" class="view-section">
       <div class="top-nav">
         <button type="button" class="back-btn" data-target="step-mode">← Back</button>
@@ -124,7 +124,7 @@
       <button type="button" id="start-pvp-btn" class="btn btn-primary btn-full">Start Game</button>
     </section>
 
-    <!-- VIEW 3: GAME ARENA -->
+    <!-- GAME ARENA -->
     <section id="step-game" class="view-section">
       <div class="top-nav">
         <button type="button" id="change-mode-btn" class="back-btn">← Change Mode</button>
@@ -172,12 +172,12 @@
         </div>
       </section>
 
-      <!-- Turn / Status Indicator -->
+      <!-- Status Indicator -->
       <div class="status-banner" id="status-banner" aria-live="polite">
         <span class="highlight-x">You (X)</span>'s Turn
       </div>
 
-      <!-- 3x3 Game Board -->
+      <!-- Game Board -->
       <section class="board" id="board" aria-label="Tic-Tac-Toe Board">
         <button type="button" class="cell" data-index="0" aria-label="Cell 1"></button>
         <button type="button" class="cell" data-index="1" aria-label="Cell 2"></button>
