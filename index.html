@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tic-Tac-Toe Neon Edition</title>
+  <title>Tic-Tac-Toe Fun Games</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
@@ -13,81 +13,189 @@
   <div class="background-glow"></div>
 
   <main class="game-container">
-    <header class="game-header">
-      <h1>Tic-Tac-Toe</h1>
-      <p class="subtitle">Klik nama di kartu skor untuk mengganti nama</p>
-    </header>
+    <!-- VIEW 1: SELECT MODE -->
+    <section id="step-mode" class="view-section active">
+      <header class="game-header">
+        <h1>Tic-Tac-Toe</h1>
+        <p class="subtitle">Choose a game mode to start</p>
+      </header>
 
-    <!-- Pemilih Mode Permainan -->
-    <div class="mode-selector" role="group" aria-label="Pilih mode permainan">
-      <button id="mode-ai" class="mode-btn active" data-mode="ai">vs Bot</button>
-      <button id="mode-pvp" class="mode-btn" data-mode="pvp">2 Pemain</button>
-    </div>
+      <div class="mode-cards">
+        <button type="button" class="mode-card" data-mode="ai">
+          <div class="mode-icon">🤖</div>
+          <div class="mode-info">
+            <h3>vs Bot</h3>
+            <p>Test your strategy against AI</p>
+          </div>
+          <span class="arrow">→</span>
+        </button>
 
-    <!-- Papan Skor dengan Nama yang Bisa Diedit -->
-    <section class="scoreboard" aria-label="Papan skor">
-      <div class="score-card player-x">
-        <div class="name-edit-wrapper">
-          <input
-            type="text"
-            id="name-x"
-            class="player-name-input"
-            value="Kamu"
-            maxlength="12"
-            aria-label="Nama Pemain X"
-            title="Klik untuk edit nama"
-          />
-          <span class="symbol-tag">(X)</span>
-        </div>
-        <span class="score-value" id="score-x">0</span>
-      </div>
-
-      <div class="score-card draw">
-        <span class="score-label">Seri</span>
-        <span class="score-value" id="score-draw">0</span>
-      </div>
-
-      <div class="score-card player-o">
-        <div class="name-edit-wrapper">
-          <input
-            type="text"
-            id="name-o"
-            class="player-name-input"
-            value="Bot"
-            maxlength="12"
-            aria-label="Nama Pemain O"
-            title="Klik untuk edit nama"
-            disabled
-          />
-          <span class="symbol-tag">(O)</span>
-        </div>
-        <span class="score-value" id="score-o">0</span>
+        <button type="button" class="mode-card" data-mode="pvp">
+          <div class="mode-icon">👥</div>
+          <div class="mode-info">
+            <h3>2 Players</h3>
+            <p>Play locally with a friend</p>
+          </div>
+          <span class="arrow">→</span>
+        </button>
       </div>
     </section>
 
-    <!-- Indikator Giliran / Status -->
-    <div class="status-banner" id="status-banner" aria-live="polite">
-      Giliran <span class="highlight-x">Kamu (X)</span>
-    </div>
+    <!-- VIEW 2A: SETUP VS BOT (CHOOSE ROLE X / O + NAME) -->
+    <section id="step-setup-ai" class="view-section">
+      <div class="top-nav">
+        <button type="button" class="back-btn" data-target="step-mode">← Back</button>
+        <span class="step-badge">Mode: vs Bot</span>
+      </div>
 
-    <!-- Papan Permainan 3x3 -->
-    <section class="board" id="board" aria-label="Papan Tic-Tac-Toe">
-      <button class="cell" data-index="0" aria-label="Kotak 1"></button>
-      <button class="cell" data-index="1" aria-label="Kotak 2"></button>
-      <button class="cell" data-index="2" aria-label="Kotak 3"></button>
-      <button class="cell" data-index="3" aria-label="Kotak 4"></button>
-      <button class="cell" data-index="4" aria-label="Kotak 5"></button>
-      <button class="cell" data-index="5" aria-label="Kotak 6"></button>
-      <button class="cell" data-index="6" aria-label="Kotak 7"></button>
-      <button class="cell" data-index="7" aria-label="Kotak 8"></button>
-      <button class="cell" data-index="8" aria-label="Kotak 9"></button>
+      <header class="game-header">
+        <h2>Game Setup</h2>
+        <p class="subtitle">Pick your symbol and enter your name</p>
+      </header>
+
+      <div class="setup-group">
+        <label class="setup-label">Choose Your Role</label>
+        <div class="role-cards">
+          <button type="button" class="role-card role-x active" data-role="X">
+            <span class="role-symbol">X</span>
+            <span class="role-title">Go First</span>
+            <span class="role-desc">First move</span>
+          </button>
+          <button type="button" class="role-card role-o" data-role="O">
+            <span class="role-symbol">O</span>
+            <span class="role-title">Go Second</span>
+            <span class="role-desc">Bot moves first</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="setup-group">
+        <label for="setup-name-ai" class="setup-label">Player Name</label>
+        <input
+          type="text"
+          id="setup-name-ai"
+          class="setup-input"
+          placeholder="Enter your name (default: You)"
+          maxlength="12"
+        />
+      </div>
+
+      <button type="button" id="start-ai-btn" class="btn btn-primary btn-full">Start Game</button>
     </section>
 
-    <!-- Tombol Kontrol -->
-    <footer class="controls">
-      <button id="restart-btn" class="btn btn-primary">Ronde Baru</button>
-      <button id="reset-score-btn" class="btn btn-secondary">Reset Skor</button>
-    </footer>
+    <!-- VIEW 2B: SETUP 2 PLAYERS -->
+    <section id="step-setup-pvp" class="view-section">
+      <div class="top-nav">
+        <button type="button" class="back-btn" data-target="step-mode">← Back</button>
+        <span class="step-badge">Mode: 2 Players</span>
+      </div>
+
+      <header class="game-header">
+        <h2>Player Names</h2>
+        <p class="subtitle">Set names for each player</p>
+      </header>
+
+      <div class="setup-group">
+        <label for="setup-name-p1" class="setup-label">
+          Player <span class="highlight-x">X</span> (Goes First)
+        </label>
+        <input
+          type="text"
+          id="setup-name-p1"
+          class="setup-input"
+          placeholder="Player 1"
+          maxlength="12"
+        />
+      </div>
+
+      <div class="setup-group">
+        <label for="setup-name-p2" class="setup-label">
+          Player <span class="highlight-o">O</span> (Goes Second)
+        </label>
+        <input
+          type="text"
+          id="setup-name-p2"
+          class="setup-input"
+          placeholder="Player 2"
+          maxlength="12"
+        />
+      </div>
+
+      <button type="button" id="start-pvp-btn" class="btn btn-primary btn-full">Start Game</button>
+    </section>
+
+    <!-- VIEW 3: GAME ARENA -->
+    <section id="step-game" class="view-section">
+      <div class="top-nav">
+        <button type="button" id="change-mode-btn" class="back-btn">← Change Mode</button>
+        <span class="step-badge" id="active-mode-badge">vs Bot</span>
+      </div>
+
+      <!-- Scoreboard -->
+      <section class="scoreboard" aria-label="Scoreboard">
+        <div class="score-card player-x">
+          <div class="name-edit-wrapper">
+            <input
+              type="text"
+              id="name-x"
+              class="player-name-input"
+              value="You"
+              maxlength="12"
+              aria-label="Player X Name"
+              title="Click to edit name"
+            />
+            <span class="symbol-tag">(X)</span>
+          </div>
+          <span class="score-value" id="score-x">0</span>
+        </div>
+
+        <div class="score-card draw">
+          <span class="score-label">Draw</span>
+          <span class="score-value" id="score-draw">0</span>
+        </div>
+
+        <div class="score-card player-o">
+          <div class="name-edit-wrapper">
+            <input
+              type="text"
+              id="name-o"
+              class="player-name-input"
+              value="Bot"
+              maxlength="12"
+              aria-label="Player O Name"
+              title="Click to edit name"
+              disabled
+            />
+            <span class="symbol-tag">(O)</span>
+          </div>
+          <span class="score-value" id="score-o">0</span>
+        </div>
+      </section>
+
+      <!-- Turn / Status Indicator -->
+      <div class="status-banner" id="status-banner" aria-live="polite">
+        <span class="highlight-x">You (X)</span>'s Turn
+      </div>
+
+      <!-- 3x3 Game Board -->
+      <section class="board" id="board" aria-label="Tic-Tac-Toe Board">
+        <button type="button" class="cell" data-index="0" aria-label="Cell 1"></button>
+        <button type="button" class="cell" data-index="1" aria-label="Cell 2"></button>
+        <button type="button" class="cell" data-index="2" aria-label="Cell 3"></button>
+        <button type="button" class="cell" data-index="3" aria-label="Cell 4"></button>
+        <button type="button" class="cell" data-index="4" aria-label="Cell 5"></button>
+        <button type="button" class="cell" data-index="5" aria-label="Cell 6"></button>
+        <button type="button" class="cell" data-index="6" aria-label="Cell 7"></button>
+        <button type="button" class="cell" data-index="7" aria-label="Cell 8"></button>
+        <button type="button" class="cell" data-index="8" aria-label="Cell 9"></button>
+      </section>
+
+      <!-- Control Buttons -->
+      <footer class="controls">
+        <button type="button" id="restart-btn" class="btn btn-primary">New Round</button>
+        <button type="button" id="reset-score-btn" class="btn btn-secondary">Reset Score</button>
+      </footer>
+    </section>
   </main>
 
   <script src="script.js"></script>

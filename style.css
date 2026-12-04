@@ -1,7 +1,7 @@
 :root {
   --bg-dark: #0b0f19;
-  --card-bg: rgba(22, 30, 49, 0.72);
-  --card-border: rgba(255, 255, 255, 0.08);
+  --card-bg: rgba(22, 30, 49, 0.75);
+  --card-border: rgba(255, 255, 255, 0.09);
   --cell-bg: rgba(15, 23, 42, 0.85);
   --cell-hover: rgba(30, 41, 59, 0.95);
   --color-x: #38bdf8;
@@ -57,9 +57,29 @@ body {
   border-radius: 28px;
   padding: 28px 24px;
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
-  display: flex;
+}
+
+/* Transisi Antar Layar (View) */
+.view-section {
+  display: none;
   flex-direction: column;
   gap: 20px;
+  animation: fadeSlide 0.25s ease;
+}
+
+.view-section.active {
+  display: flex;
+}
+
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .game-header {
@@ -67,7 +87,7 @@ body {
 }
 
 .game-header h1 {
-  font-size: 1.85rem;
+  font-size: 2rem;
   font-weight: 800;
   letter-spacing: -0.03em;
   background: linear-gradient(135deg, var(--color-x), #a855f7, var(--color-o));
@@ -76,41 +96,211 @@ body {
   -webkit-text-fill-color: transparent;
 }
 
+.game-header h2 {
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
 .subtitle {
-  font-size: 0.82rem;
+  font-size: 0.85rem;
   color: var(--text-muted);
   margin-top: 4px;
 }
 
-/* Pemilih Mode */
-.mode-selector {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  background: rgba(11, 15, 25, 0.65);
-  padding: 5px;
-  border-radius: 14px;
-  border: 1px solid var(--card-border);
+/* Navigasi Atas */
+.top-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
-.mode-btn {
-  border: none;
-  background: transparent;
+.back-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--card-border);
   color: var(--text-muted);
-  padding: 10px;
-  font-size: 0.875rem;
+  font-size: 0.8rem;
   font-weight: 700;
+  padding: 7px 12px;
   border-radius: 10px;
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: all 0.2s ease;
 }
 
-.mode-btn.active {
-  background: rgba(255, 255, 255, 0.1);
+.back-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
   color: var(--text-main);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
 }
 
-/* Papan Skor & Input Nama */
+.step-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid var(--card-border);
+  padding: 6px 11px;
+  border-radius: 999px;
+}
+
+/* Kartu Pilihan Mode (Step 1) */
+.mode-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mode-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  text-align: left;
+  background: rgba(15, 23, 42, 0.75);
+  border: 1px solid var(--card-border);
+  border-radius: 18px;
+  padding: 18px 16px;
+  color: var(--text-main);
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.mode-card:hover {
+  background: rgba(30, 41, 59, 0.9);
+  border-color: rgba(56, 189, 248, 0.45);
+  transform: translateY(-2px);
+}
+
+.mode-icon {
+  font-size: 1.75rem;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.mode-info {
+  flex: 1;
+}
+
+.mode-info h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.mode-info p {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.mode-card .arrow {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.mode-card:hover .arrow {
+  transform: translateX(4px);
+  color: var(--color-x);
+}
+
+/* Form Setup Role & Nama (Step 2) */
+.setup-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.setup-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.role-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.role-card {
+  background: rgba(15, 23, 42, 0.75);
+  border: 1px solid var(--card-border);
+  border-radius: 18px;
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  color: var(--text-main);
+  transition: all 0.2s ease;
+}
+
+.role-card:hover {
+  background: rgba(30, 41, 59, 0.9);
+}
+
+.role-symbol {
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.role-x .role-symbol { color: var(--color-x); }
+.role-o .role-symbol { color: var(--color-o); }
+
+.role-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+.role-desc {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.role-card.role-x.active {
+  background: rgba(56, 189, 248, 0.14);
+  border-color: var(--color-x);
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.22);
+}
+
+.role-card.role-o.active {
+  background: rgba(251, 113, 133, 0.14);
+  border-color: var(--color-o);
+  box-shadow: 0 0 18px rgba(251, 113, 133, 0.22);
+}
+
+.setup-input {
+  width: 100%;
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  padding: 13px 14px;
+  color: var(--text-main);
+  font-size: 0.92rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.setup-input::placeholder {
+  color: #64748b;
+}
+
+.setup-input:focus {
+  outline: none;
+  border-color: var(--color-x);
+  background: rgba(15, 23, 42, 0.95);
+}
+
+/* Papan Skor (Step 3) */
 .scoreboard {
   display: grid;
   grid-template-columns: 1.15fr 0.7fr 1.15fr;
@@ -282,7 +472,7 @@ body {
   }
 }
 
-/* Tombol Bawah */
+/* Tombol */
 .controls {
   display: grid;
   grid-template-columns: 1.4fr 1fr;
@@ -292,11 +482,16 @@ body {
 .btn {
   padding: 13px 16px;
   border-radius: 14px;
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   font-weight: 700;
   cursor: pointer;
   border: none;
   transition: all 0.2s ease;
+}
+
+.btn-full {
+  width: 100%;
+  padding: 14px;
 }
 
 .btn-primary {
